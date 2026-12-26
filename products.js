@@ -1,8 +1,8 @@
 // ---------- Shop details: change these first ----------
 const SHOP = {
   name: 'Hatua Shoes',      // also written in the page titles
-  whatsapp: '',             // e.g. '2547XXXXXXXX' (no plus sign). Empty = the customer picks the chat.
-  phone: '',                // e.g. '07XX XXX XXX'
+  whatsapp: '254726607428',             // e.g. '2547XXXXXXXX' (no plus sign). Empty = the customer picks the chat.
+  phone: '0726 607 428',                // e.g. '07XX XXX XXX'
   place: '',                // e.g. 'Moi Avenue, Nairobi'
   hours: '',                // e.g. 'Monday to Saturday, 8:30 am to 6:30 pm'
   draft: true               // set to false to hide the sample notice
