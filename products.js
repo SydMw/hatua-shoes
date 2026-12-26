@@ -1,6 +1,6 @@
 // ---------- Shop details: change these first ----------
 const SHOP = {
-  name: 'Hatua Shoes',      // sample name
+  name: 'Hatua Shoes',      // also written in the page titles
   whatsapp: '',             // e.g. '2547XXXXXXXX' (no plus sign). Empty = the customer picks the chat.
   phone: '',                // e.g. '07XX XXX XXX'
   place: '',                // e.g. 'Moi Avenue, Nairobi'

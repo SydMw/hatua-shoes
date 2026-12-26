@@ -22,7 +22,7 @@ const chat = text => `https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(t
 const here = page === 'shop' ? (q.get('for') || 'All') : page;
 const nav = [['All', 'All shoes', 'shop.html'], ['Men', 'Men', 'shop.html?for=Men'], ['Women', 'Women', 'shop.html?for=Women'], ['Kids', 'Kids', 'shop.html?for=Kids'], ['help', 'Help', 'help.html']];
 const links = l => l.map(([k, t, h]) => `<a href="${h}"${k === here ? ' aria-current="page"' : ''}>${t}</a>`).join('');
-document.body.insertAdjacentHTML('afterbegin', `${SHOP.draft ? '<div class="draft"><p>Draft shop. The name, shoes, prices and stock are samples.</p></div>' : ''}
+document.body.insertAdjacentHTML('afterbegin', `${SHOP.draft ? '<div class="draft"><p>Draft shop. The shoes, prices and stock are samples.</p></div>' : ''}
 <header class="top"><a class="logo" href="index.html">${SHOP.name}</a><nav aria-label="Main">${links(nav)}</nav><a class="bag" href="bag.html">Bag <b id="bagCount">0</b></a></header>`);
 document.body.insertAdjacentHTML('beforeend', `<footer class="band"><div class="cols"><div><a class="logo" href="index.html">${SHOP.name}</a>
 <p>${[SHOP.place, SHOP.hours, SHOP.phone && 'Call ' + SHOP.phone].filter(Boolean).join('<br>') || 'Shoes for work, school and the weekend.'}</p></div>
