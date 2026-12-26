@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shoe, Hatua Shoes</title>
+<meta name="description" content="Choose a colour and size.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%234f0d1d'/><path d='M5 21V10c3 3 7 3 9 0l6 5c4 1 7 2 7 6z' fill='%23f9b4c1'/><path d='M5 23h22' stroke='white' stroke-width='3'/></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body data-page="product">
+<main>
+<section class="band"><div class="product"><div class="pic" id="pic"></div>
+<div class="stack"><div class="stack" style="gap:8px"><h1 id="name"></h1><p class="price" id="price" style="font-size:24px"></p></div><p id="text"></p>
+<fieldset><legend>Colour: <span id="colName"></span></legend><div class="row" id="cols"></div></fieldset>
+<fieldset><legend>EU size</legend><div class="sizes" id="sizes"></div><p class="note" style="margin-top:10px"><a href="help.html#size">Find your size</a></p></fieldset>
+<div><div class="row"><button class="btn" id="add" type="button">Add to bag</button><a class="btn line" id="ask" target="_blank" rel="noopener">Ask on WhatsApp</a></div><p class="msg" id="msg" role="status" style="margin-top:12px"></p></div>
+<dl><dt>Type</dt><dd id="type"></dd><dt>Made of</dt><dd id="made"></dd></dl></div></div></section>
+<section class="band pale"><div class="head"><h2>You may also like</h2></div><div class="grid" id="more"></div></section>
+</main>
+<script src="products.js?v=1"></script>
+<script src="shoes.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>

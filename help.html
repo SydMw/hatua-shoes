@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Help, Hatua Shoes</title>
+<meta name="description" content="Size chart, how to order and what to do if a shoe does not fit.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%234f0d1d'/><path d='M5 21V10c3 3 7 3 9 0l6 5c4 1 7 2 7 6z' fill='%23f9b4c1'/><path d='M5 23h22' stroke='white' stroke-width='3'/></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body data-page="help">
+<main>
+<section class="band pale" id="size"><div class="two"><div class="stack"><h1>Find your size</h1>
+<p>Stand on a sheet of paper with your heel against a wall. Mark the tip of your longest toe and measure from the wall to the mark. Do both feet and use the longer one. Measure in the evening, when feet are at their largest.</p></div><div class="finder"><label for="foot">Your foot length in centimetres</label>
+<input id="foot" type="number" inputmode="decimal" min="14" max="31" step="0.1" value="25.5">
+<output id="footOut" for="foot"></output><a class="btn" id="footLink" href="shop.html">See shoes</a></div></div></section>
+<section class="band"><div class="head"><h2>Size chart</h2></div><div class="two" id="table"></div><p class="note" style="margin-top:18px">This is a general guide. If you have wide feet, ask us before you order.</p></section>
+<section class="band dark" id="order"><div class="two"><div class="stack"><h2>How to order</h2><p>Add shoes to your bag, then press “Send order on WhatsApp”. The message lists each shoe, colour and size. We reply to confirm stock, then agree on delivery and payment with you.</p><p>You can also collect from the shop.</p></div>
+<div class="stack" id="fit"><h2>If the size is wrong</h2><p>Try the shoes on indoors first. If they do not fit, message us before wearing them outside and we will talk about swapping the size.</p></div></div></section>
+</main>
+<script src="products.js?v=1"></script>
+<script src="shoes.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>

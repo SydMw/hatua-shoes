@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>All shoes, Hatua Shoes</title>
+<meta name="description" content="Browse all shoes by size, type and price.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%234f0d1d'/><path d='M5 21V10c3 3 7 3 9 0l6 5c4 1 7 2 7 6z' fill='%23f9b4c1'/><path d='M5 23h22' stroke='white' stroke-width='3'/></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body data-page="shop">
+<main>
+<section class="band"><div class="head"><h1 id="title">All shoes</h1><p id="count" role="status"></p></div>
+<form class="filters"><label>Search<input id="find" type="search" placeholder="Name, colour or type"></label>
+<label>For<select id="for"><option value="">Everyone</option></select></label>
+<label>Type<select id="type"><option value="">Any type</option></select></label>
+<label>EU size<select id="sz"><option value="">Any size</option></select></label>
+<label>Sort by<select id="sort"><option value="">Our order</option><option value="low">Lowest price</option><option value="high">Highest price</option></select></label></form>
+<div class="grid" id="list"></div>
+<div class="empty" id="none" hidden><h2>No shoes match</h2><p>Try another size or type.</p><button class="btn" id="clear" type="button">Clear filters</button></div></section>
+</main>
+<script src="products.js?v=1"></script>
+<script src="shoes.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
