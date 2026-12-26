@@ -22,10 +22,10 @@ header nav a:hover,header nav a[aria-current]{background:var(--pale)}
 .bag b{background:var(--red);color:#fff;border-radius:99px;min-width:24px;height:24px;font-size:14px;display:grid;place-items:center;padding:0 6px}
 
 .hero{background:var(--pink);position:relative;overflow:hidden}
-.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:end;max-width:1340px;margin:auto;padding-left:max(5vw,16px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;padding-left:max(5vw,16px,calc(50vw - 620px))}
 .hero .say{position:relative;z-index:1;align-self:center;padding-block:44px;display:grid;gap:20px;justify-items:start;color:var(--ox)}
 .hero .say p{font-size:18px;max-width:36ch}
-.scene svg{width:100%;overflow:visible}
+.scene img{width:100%;height:100%;min-height:460px;max-height:620px;object-fit:cover}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .sw{width:44px;height:44px;border-radius:50%;border:4px solid #fff;padding:0;cursor:pointer;box-shadow:0 0 0 1px #0003}
 .sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--ox)}
@@ -35,7 +35,8 @@ header nav a:hover,header nav a[aria-current]{background:var(--pale)}
 .card{text-decoration:none;display:grid;gap:4px;align-content:start}
 .pic{background:var(--pale);border-radius:8px;padding:34px 20px 22px;margin-bottom:8px;overflow:hidden}
 .pic.t1{background:#f6e6d2}.pic.t2{background:#dfe9ef}
-.pic svg,.pic img{width:100%;transition:transform .25s}.card:hover .pic svg{transform:translateY(-6px) rotate(-3deg)}
+.pic:has(img),.product .pic:has(img),.item .pic:has(img){padding:0}.pic img{height:auto;aspect-ratio:5/4;object-fit:cover}
+.pic svg,.pic img{width:100%;transition:transform .25s}.card:hover .pic img{transform:scale(1.04)}.card:hover .pic svg{transform:translateY(-6px) rotate(-3deg)}
 .card .line{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
 .card:hover h3{text-decoration:underline;text-underline-offset:4px}
 .price{font-weight:750;white-space:nowrap}
@@ -43,7 +44,7 @@ header nav a:hover,header nav a[aria-current]{background:var(--pale)}
 .who a{max-width:none!important;width:100%;margin:0;text-decoration:none;padding:34px max(2.4vw,16px) 0;color:#fff;background:var(--ox);display:grid;gap:20px;align-content:space-between;overflow:hidden}
 .who a:nth-child(2){background:var(--red)}.who a:nth-child(3){background:#f3c14b;color:var(--ink)}
 .who h2{display:flex;justify-content:space-between;gap:10px}.who a:hover h2{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:3px}
-.who svg{width:112%;max-width:none;margin-bottom:-6px}
+.who a>div{margin-inline:calc(-1*max(2.4vw,16px))}.who svg,.who img{width:100%}.who img{height:auto;aspect-ratio:5/4;object-fit:cover}
 .pale{background:var(--pale)}.dark{background:var(--ox);color:#fff}.dark .note{color:#f3c9d0}
 .steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
 .steps li{border-top:3px solid var(--pink);padding-top:16px;display:grid;gap:8px;align-content:start}
@@ -85,8 +86,8 @@ footer .logo{color:#fff;font-size:28px}footer nav{display:grid;align-content:sta
 @media(max-width:900px){.product,.two{grid-template-columns:minmax(0,1fr)}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters label:first-child{grid-column:1/-1}}
 @media(max-width:720px){
 header.top{flex-wrap:wrap}header nav{order:3;width:100%;justify-content:space-between;margin-inline:-6px}header nav a{padding:9px 8px}html{scroll-padding-top:130px}
-.hero .in{grid-template-columns:minmax(0,1fr);padding-left:0}.hero .say{padding:32px 16px 0}
-.who,.steps{grid-template-columns:minmax(0,1fr)}.who a{grid-template-columns:1fr 1.2fr;align-items:center;padding-top:16px}
+.hero .in{grid-template-columns:minmax(0,1fr);padding-left:0;gap:28px}.scene img{min-height:0;height:auto}.hero .say{padding:32px 16px 0}
+.who,.steps{grid-template-columns:minmax(0,1fr)}.who a{grid-template-columns:1fr 1.2fr;align-items:center;padding-top:0}.who a>div{margin-left:0}
 .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}.pic{padding:24px 8px 14px}.card .line{display:grid;gap:2px}
 .item{grid-template-columns:88px 1fr}.item>.price{grid-column:2}footer .cols{grid-template-columns:1fr 1fr}footer .cols>div{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

@@ -22,7 +22,7 @@ const chat = text => `https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(t
 const here = page === 'shop' ? (q.get('for') || 'All') : page;
 const nav = [['All', 'All shoes', 'shop.html'], ['Men', 'Men', 'shop.html?for=Men'], ['Women', 'Women', 'shop.html?for=Women'], ['Kids', 'Kids', 'shop.html?for=Kids'], ['help', 'Help', 'help.html']];
 const links = l => l.map(([k, t, h]) => `<a href="${h}"${k === here ? ' aria-current="page"' : ''}>${t}</a>`).join('');
-document.body.insertAdjacentHTML('afterbegin', `${SHOP.draft ? '<div class="draft"><p>Draft shop. The shoes, prices and stock are samples.</p></div>' : ''}
+document.body.insertAdjacentHTML('afterbegin', `${SHOP.draft ? '<div class="draft"><p>Draft shop. The shoes, photos, prices and stock are samples.</p></div>' : ''}
 <header class="top"><a class="logo" href="index.html">${SHOP.name}</a><nav aria-label="Main">${links(nav)}</nav><a class="bag" href="bag.html">Bag <b id="bagCount">0</b></a></header>`);
 document.body.insertAdjacentHTML('beforeend', `<footer class="band"><div class="cols"><div><a class="logo" href="index.html">${SHOP.name}</a>
 <p>${[SHOP.place, SHOP.hours, SHOP.phone && 'Call ' + SHOP.phone].filter(Boolean).join('<br>') || 'Shoes for work, school and the weekend.'}</p></div>
@@ -31,7 +31,7 @@ count();
 
 const card = (p, i) => `<a class="card" href="product.html?id=${p.id}"><div class="pic t${i % 3}">${shoeSvg(p)}</div>
 <div class="line"><h3>${p.name}</h3><span class="price">${ksh(p.price)}</span></div>
-<span class="note">${both(p.for).replace(' W', ' w')}, ${p.colours.length} ${p.colours.length > 1 ? 'colours' : 'colour'}</span></a>`;
+<span class="note">${both(p.for).replace(' W', ' w')}, ${p.colours.length > 1 ? p.colours.length + ' colours' : p.colours[0][0].toLowerCase()}</span></a>`;
 
 // ---------- Size finder: EU size = (foot length in cm + 1.5) x 1.5 ----------
 if ($('#foot')) {
@@ -46,17 +46,10 @@ if ($('#foot')) {
 }
 
 if (page === 'home') {
-  const p = find('kasi');
-  const draw = c => {
-    $('#heroShoe').innerHTML = shoe(p.style, p.colours[c]);
-    $$('#heroSw button').forEach((b, i) => b.setAttribute('aria-pressed', i === c));
-    $('#heroLink').href = `product.html?id=${p.id}&c=${c}`;
-  };
-  $('#heroSw').innerHTML = p.colours.map(c => `<button class="sw" style="background:linear-gradient(135deg,${c[1]} 50%,${c[2]} 50%)" aria-label="${c[0]}"></button>`).join('');
-  $$('#heroSw button').forEach((b, i) => b.onclick = () => draw(i));
-  draw(0);
-  $('#feature').innerHTML = PRODUCTS.filter(p => p.featured && p.id !== 'kasi').slice(0, 6).map(card).join('');
-  $$('[data-shoe]').forEach(e => { const [id, c] = e.dataset.shoe.split(':'); e.innerHTML = shoeSvg(find(id), +c); });
+  const p = find('mbio');
+  $('#heroLink').textContent = `${p.name}, ${ksh(p.price)}`;
+  $('#feature').innerHTML = PRODUCTS.filter(p => p.featured && p.id !== 'mbio').slice(0, 6).map(card).join('');
+  $$('[data-shoe]').forEach(e => { e.innerHTML = shoeSvg(find(e.dataset.shoe)); });
 }
 
 if (page === 'shop') {
@@ -93,6 +86,7 @@ if (page === 'product') {
     $('#made').textContent = p.made; $('#type').textContent = `${p.type} for ${both(p.for).toLowerCase()}`;
     $('#cols').innerHTML = p.colours.map(k => `<button type="button" class="sw" style="background:linear-gradient(135deg,${k[1]} 50%,${k[2]} 50%)" aria-label="${k[0]}"></button>`).join('');
     $('#sizes').innerHTML = p.sizes.map(s => `<button type="button" ${p.soldOut.includes(s) ? `disabled aria-label="${s}, sold out"` : ''}>${s}</button>`).join('');
+    $('#cols').hidden = p.colours.length < 2;
     const draw = () => {
       $('#pic').innerHTML = shoeSvg(p, c); $('#colName').textContent = p.colours[c][0];
       $$('#cols button').forEach((b, i) => b.setAttribute('aria-pressed', i === c));

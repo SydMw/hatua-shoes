@@ -55,5 +55,5 @@ function shoe(style, [, a, b, s]) {
   }[style];
   return `<ellipse cx="206" cy="206" rx="176" ry="8" fill="#000" opacity=".2"/>${art()}`;
 }
-const shoeSvg = (p, c = 0) => p.photo ? `<img src="${p.photo}" alt="${p.name}">`
+const shoeSvg = (p, c = 0) => p.photo ? `<img src="${p.photo}" alt="${p.name} in ${p.colours[c][0].toLowerCase()}" width="900" height="720" loading="lazy">`
   : `<svg viewBox="20 0 370 226" role="img" aria-label="${p.name} in ${p.colours[c][0].toLowerCase()}">${shoe(p.style, p.colours[c])}</svg>`;
